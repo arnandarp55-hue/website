@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Pengiriman</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Pusat Pemantauan Kurir & Paket</h1>
+    <p>Data Pengiriman Perusahaan KilatExpress</p>
+  </header>
+
+  <main>
+    <!-- Filter & Tabel Pengiriman -->
+    <section class="full-width-section">
+      <div class="filters">
+        <label for="origin">Asal:</label>
+        <select id="origin" onchange="filterData()">
+          <option value="">Semua</option>
+          <option value="Yogyakarta">Yogyakarta</option>
+          <option value="Jakarta">Jakarta</option>
+          <option value="Surabaya">Surabaya</option>
+          <option value="Bandung">Bandung</option>
+          <option value="Makassar">Makassar</option>
+          <option value="Medan">Medan</option>
+          <!-- Tambahkan asal lain jika perlu -->
+        </select>
+
+        <label for="status">Status:</label>
+        <select id="status" onchange="filterData()">
+          <option value="">Semua</option>
+          <option value="Tertunda">Tertunda</option>
+          <option value="Terkirim">Terkirim</option>
+          <option value="Gagal">Gagal</option>
+        </select>
+      </div>
+
+      <div id="pengirimanTableWrapper">
+        <table id="pengirimanTable">
+          <thead>
+            <tr>
+              <th>Tracking Number</th>
+              <th>Asal</th>
+              <th>Tujuan</th>
+              <th>Status</th>
+              <th>Estimasi Sampai</th>
+              <th>Tanggal Terkirim</th>
+              <th>Kurir</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data akan diisi oleh JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <!-- Gambar Chart -->
+    <section class="grid-container">
+      <div class="chart-card">
+        <img src="assets/G1.png" alt="Status Pengiriman" />
+      </div>
+      <div class="chart-card">
+        <img src="assets/G2.png" alt="Asal" />
+      </div>
+      <div class="chart-card">
+        <img src="assets/G3.png" alt="Tujuan" />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 KilatExpress</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
